@@ -1,0 +1,25 @@
+# Generated output and local files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.asv
+/data/TRB_MATLAB_Figures/
+/results/recreated_figures/
+# Avoid accidentally including the private simulation
+*.cs
+*.exe
+*.dll
+*.unity
+*.prefab
+*.blend
+*.fbx
+*.wasm
+*.unityweb
+Assets/
+Library/
+ProjectSettings/
+Packages/
+Build/
+Builds/
+WebGL/

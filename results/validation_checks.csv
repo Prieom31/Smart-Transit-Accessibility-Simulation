@@ -1,0 +1,5 @@
+Scenario,Rows,UniqueIDs,MaxJourneyTimestampError_s,ComparedLoggerFields,MaxSummaryDifference,Checks,DemandLabelNote
+C-N,220,220,0.0010000000001468834,20,0.0004444444444438034,PASS,Consistent
+S-N,220,220,0.0010000000001184617,20,0.00048226950354468556,PASS,Consistent
+C-P,220,220,0.00100000000009004,20,0.00048000000001025,PASS,Raw NormalHour; peak identified by folder and interval
+S-P,220,220,0.0010000000000616183,20,0.00034999999999740794,PASS,Raw NormalHour; peak identified by folder and interval

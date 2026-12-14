@@ -1,0 +1,5 @@
+Scenario,Mode,Demand,RawDemandLabel,RunID,SpawnInterval_s,PrimaryPassengers,StairPassengers,PrimaryBoardingSuccess_pct,FirstSpawn_s,LastSpawn_s,LastPrimaryBoarding_s,ResidualClearance_s,LastAllBoarding_s,OccupancyIntegral_passenger_s,LoggerSimulationDuration_s
+C-N,Conventional,Normal,NormalHour,Conventional_NormalHour_Run_001_20261211_194359_978,5,200,20,100,0.0,1003.37,1223.129,219.7589999999999,1223.129,36377.55199999999,1223.748
+S-N,Smart,Normal,NormalHour,Advanced_NormalHour_Run_001_20261211_200137_673,5,200,20,100,0.0,1005.609,1222.733,217.1239999999999,1222.733,37044.42799999999,1222.999
+C-P,Conventional,Peak,NormalHour,Conventional_NormalHour_Run_001_20261211_201506_968,3,200,20,100,0.0,609.499,758.868,149.36900000000003,982.736,39011.87199999999,982.959
+S-P,Smart,Peak,NormalHour,Advanced_NormalHour_Run_001_20261211_202622_430,3,200,20,100,0.0,605.979,754.706,148.72699999999998,983.525,39397.95700000003,983.859
