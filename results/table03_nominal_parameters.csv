@@ -1,0 +1,6 @@
+Parameter,NominalValue,Status
+Elevator capacity / wheelchair units,12 / 3,Manuscript nominal; not verified final Inspector setting
+Advance request lifetime / prediction horizon,35 s / 30 s,Manuscript nominal; not verified final Inspector setting
+Maximum additional hold,8 s,Manuscript nominal; not verified final Inspector setting
+Train headway / dwell,120 s / 15 s,Manuscript nominal; not verified final Inspector setting
+Urgency speed multiplier,1.5,Manuscript nominal; not verified final Inspector setting

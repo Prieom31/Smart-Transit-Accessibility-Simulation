@@ -1,4 +1,4 @@
-"""Recreate five quantitative figure types from the original data.
+"""Recreate six quantitative figure types from the original data.
 Run reproduce_results.py first. Install matplotlib using requirements.txt.
 """
 from pathlib import Path
@@ -48,4 +48,27 @@ fig,ax=plt.subplots(figsize=(7,4));a=read(ROOT/'results'/'passenger_accumulation
 for i,s in enumerate(labels):
     r=[q for q in a if q['Scenario']==s];ax.step([float(q['Time_s']) for q in r],[int(q['PassengersRemaining']) for q in r],where='post',color=colors[i],ls='-' if i<2 else '--',label=s)
 ax.set(xlabel='Simulation time (s)',ylabel='Primary passengers remaining');ax.legend(frameon=False);save(fig,'passenger_accumulation')
-print('Five figure types exported:',OUT)
+print('Initial five figure types exported:',OUT)
+
+# Figure 13: six adjacent timestamp intervals (elevator users only).
+from manuscript_results import STAGES
+import shutil
+stage_rows={(r['Scenario'],r['Group']):r for r in read(ROOT/'results'/'figure13_stage_means.csv')}
+stage_names=['Entry to fare gate','Walk to elevator','Elevator wait','Board, ride, unload','Platform walk','Train wait']
+stage_colors=['#1976d2','#ec7629','#18a999','#f4b400','#dc80b3','#188538']
+fig,axes=plt.subplots(1,2,figsize=(10,4.3),sharex=True)
+for ax,group in zip(axes,['Wheelchair','Regular']):
+    for i,s in enumerate(labels):
+        row=stage_rows[s,group]; left=0
+        for key,c in zip(STAGES,stage_colors):
+            v=float(row[key]);ax.barh(i,v,left=left,height=.64,color=c,edgecolor='white',linewidth=.5)
+            if v>=8: ax.text(left+v/2,i,f'{v:.0f}',ha='center',va='center',fontsize=9,color='white' if c in ['#1976d2','#188538'] else '#222222')
+            left+=v
+        ax.text(left+2,i,f'{left:.1f}',va='center',fontsize=10)
+    ax.set(yticks=range(4),yticklabels=labels,xlim=(0,235),xlabel='Mean time (s)',title=f'{group} passengers (elevator users)');ax.invert_yaxis();ax.grid(axis='x',alpha=.15);ax.set_axisbelow(True)
+fig.legend(handles=[Rectangle((0,0),1,1,color=c,label=n) for c,n in zip(stage_colors,stage_names)],loc='lower center',ncol=3,frameon=False,fontsize=10)
+fig.tight_layout(rect=(0,.15,1,1));fig.savefig(OUT/'figure13_journey_stage_durations.png',dpi=600);fig.savefig(OUT/'figure13_journey_stage_durations.pdf');plt.close(fig)
+# Final paper numbering. Retain older file names as supplementary/backward-compatible outputs.
+for n,old in [('11','wheelchair_elevator_wait'),('12','wheelchair_journey_distribution'),('14','passenger_accumulation'),('15','accessibility_efficiency_tradeoff')]:
+    for ext in ('png','pdf'): shutil.copyfile(OUT/f'{old}.{ext}',OUT/f'figure{n}_{old}.{ext}')
+print('Final manuscript Figures 11–15 regenerated (plus supplementary boxplot).')

@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve byte-level provenance of the original Unity exports on all platforms.
+data/raw/** -text
+data/*.zip -text

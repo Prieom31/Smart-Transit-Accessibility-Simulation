@@ -112,4 +112,7 @@ def main():
             if r['Demand']==d and r['Group']=='Wheelchair' and r['Metric']!='MissedTrainRate_pct':
                 print(d,r['Metric'],f"{r['PercentChange']:.4f}% change")
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    main()
+    from manuscript_results import main as manuscript_main
+    manuscript_main()

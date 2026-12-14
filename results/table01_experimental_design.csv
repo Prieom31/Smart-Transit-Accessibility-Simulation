@@ -1,0 +1,8 @@
+Measure,C-N,S-N,C-P,S-P
+Elevator policy,Conventional,Smart,Conventional,Smart
+Generation interval (s),5,5,3,3
+Equivalent rate (/h),720.0,720.0,1200.0,1200.0
+Regular passengers,180.0,180.0,180.0,180.0
+Wheelchair passengers,20.0,20.0,20.0,20.0
+Background staircase,20.0,20.0,20.0,20.0
+Runs,1,1,1,1

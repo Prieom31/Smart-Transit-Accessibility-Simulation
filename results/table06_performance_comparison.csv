@@ -1,0 +1,11 @@
+Measure,Demand,ConventionalMean_s,SmartMean_s,SmartMinusConventional_s,Change_pct,Population
+Wheelchair elev. wait (s),Normal,12.0694,6.00385,-6.06555,-50.25560508393126,Elevator users only
+Wheelchair elev. wait (s),Peak,22.06435,6.7447,-15.319650000000001,-69.43168504850586,Elevator users only
+Wheelchair journey (s),Normal,136.9691,128.26839999999999,-8.700700000000012,-6.3523086593983695,All passengers in group
+Wheelchair journey (s),Peak,170.06075,153.00735,-17.05340000000001,-10.027828290772568,All passengers in group
+Regular elev. wait (s),Normal,7.5512695035460995,8.324517730496455,0.7732482269503551,10.239976557415085,Elevator users only
+Regular elev. wait (s),Peak,9.817376811594203,9.216879032258065,-0.6004977793361377,-6.116682601272441,Elevator users only
+Regular journey (s),Normal,186.87868333333333,191.55038888888888,4.671705555555548,2.4998600547836056,All passengers in group
+Regular journey (s),Peak,197.83711666666667,201.87670555555556,4.039588888888886,2.0418761438457174,All passengers in group
+Regular train wait (s),Normal,54.20207222222222,57.22236111111111,3.020288888888892,5.57227568072685,All passengers in group
+Regular train wait (s),Peak,59.46436666666666,65.55597777777777,6.091611111111106,10.244136871512024,All passengers in group

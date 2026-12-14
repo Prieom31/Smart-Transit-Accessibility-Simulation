@@ -53,3 +53,5 @@ Each scenario folder contains a passenger-level CSV (220 rows) and a one-row log
 ## Derived outputs
 
 `descriptive_statistics.csv`: count, mean, sample SD (n−1), median, min, max, nonmissing wait count and mean, missed-train count/rate, route counts, contactless counts and boarded counts by scenario and group. `Primary` combines regular and wheelchair groups, excluding Stair. `performance_comparison.csv`: Smart minus Conventional; percent change = 100 × (Smart − Conventional)/Conventional. Negative time changes are improvements. For missed-train rates the absolute difference is in percentage points. `scenario_summary.csv`: demand, arrival, clearance and occupancy integral. `passenger_accumulation.csv`: event-based post-event primary occupancy; simultaneous events are combined. `validation_checks.csv`: verification summary.
+
+Final V2 outputs: see [final manuscript mapping](final_manuscript_mapping.md) for the stage-level CSVs, final numbered tables and exact scope of train-wait comparisons.

@@ -1,0 +1,11 @@
+Measure,Demand,ConventionalMean_s,SmartMean_s,SmartMinusConventional_s,Change_pct
+Wheelchair elev. wait (s),Normal,12.07,6.00,-6.07,-50.25
+Wheelchair elev. wait (s),Peak,22.06,6.74,-15.32,-69.43
+Wheelchair journey (s),Normal,136.97,128.27,-8.70,-6.35
+Wheelchair journey (s),Peak,170.06,153.01,-17.05,-10.03
+Regular elev. wait (s),Normal,7.55,8.32,0.77,+10.24
+Regular elev. wait (s),Peak,9.82,9.22,-0.60,-6.12
+Regular journey (s),Normal,186.88,191.55,4.67,+2.50
+Regular journey (s),Peak,197.84,201.88,4.04,+2.04
+Regular train wait (s),Normal,54.20,57.22,3.02,+5.57
+Regular train wait (s),Peak,59.46,65.56,6.09,+10.24

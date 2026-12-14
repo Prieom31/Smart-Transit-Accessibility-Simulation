@@ -1,4 +1,4 @@
-% Reproduce the experimental charts from the original simulation CSV files.
+% V2: reproduce final manuscript Figures 11–15 and supplementary plots from original CSVs.
 % Select the original Data For simulation.zip when prompted.
 clear; close all; clc;
 [f,p]=uigetfile('*.zip','Select Data For simulation.zip');
@@ -52,12 +52,76 @@ for item=1:5
  figure('Position',[100 100 700 420]);b=bar([v(1:2);v(3:4)],'grouped');b(1).FaceColor=C;b(2).FaceColor=S;set(gca,'XTickLabel',{'Normal','Peak'});ylabel(yl);legend('Conventional','Smart','Location','best');grid on;savefigs(out,fn);
 end
 figure('Position',[100 100 800 400]);b=bar([elev(:),esc(:)],'stacked');b(1).FaceColor=C;b(2).FaceColor=S;set(gca,'XTickLabel',labels);ylabel('Regular passengers');legend('Elevator','Escalator');savefigs(out,'route_distribution');
-figure('Position',[100 100 800 420]);hold on;
+figure('Position',[100 100 800 420]);hold on; styles={'-','--','-.',':'};
 for k=1:4
- a=T{k}(T{k}.PassengerType~="Stair",:); [time,~,g]=unique([a.SpawnTime_s;a.TrainBoardedTime_s]); n=accumarray(g,[ones(height(a),1);-ones(height(a),1)]); stairs(time,cumsum(n),'Color',cols(k,:),'LineStyle',char(string(repmat('-',1,1+(k>2)))),'LineWidth',1.4);
+ a=T{k}(T{k}.PassengerType~="Stair",:); [time,~,g]=unique([a.SpawnTime_s;a.TrainBoardedTime_s]); n=accumarray(g,[ones(height(a),1);-ones(height(a),1)]); stairs(time,cumsum(n),'Color',cols(k,:),'LineStyle',styles{k},'LineWidth',1.4);
 end
 xlabel('Simulation time (s)');ylabel('Primary passengers remaining');legend(labels,'Location','best');savefigs(out,'accumulation');
-fprintf('Figures exported to %s\n',out);
+% Figure 13: adjacent stage-event differences, elevator users only.
+stageFields={'SpawnTime_s','FareGateCompletedTime_s','ElevatorQueueTime_s', ...
+    'ElevatorBoardingStartTime_s','ElevatorExitTime_s','TrainQueueTime_s','TrainBoardedTime_s'};
+stageNames={'Entry to fare gate','Walk to elevator','Elevator wait','Board, ride, unload','Platform walk','Train wait'};
+stageVars={'EntryToFareGate_s','WalkToElevator_s','ElevatorWait_s','BoardRideUnload_s','PlatformWalk_s','TrainWait_s'};
+stageColors=[.098 .463 .824; .925 .463 .161; .094 .663 .6; .957 .706 0; .863 .502 .702; .094 .522 .22];
+groups={'Wheelchair','Regular'}; M=zeros(4,6,2); N=zeros(4,2); totals=zeros(4,2); trainWait=zeros(4,1);
+for k=1:4
+    R=T{k}(T{k}.PassengerType=="Regular",:);
+    trainWait(k)=mean(R.TrainBoardedTime_s-R.TrainQueueTime_s);
+    for g=1:2
+        A=T{k}(T{k}.PassengerType==string(groups{g}) & T{k}.TransportMode=="Elevator",:);
+        D=diff(A{:,stageFields},1,2);
+        assert(all(isfinite(D(:))) && all(D(:)>=-0.0011),'Invalid stage timestamps');
+        assert(all(abs(sum(D,2)-A.TotalJourneyTime_s)<=0.0021),'Stage totals do not reconcile');
+        M(k,:,g)=mean(D,1); N(k,g)=height(A); totals(k,g)=mean(A.TotalJourneyTime_s);
+    end
+end
+figure('Position',[100 100 1050 460]); tl=tiledlayout(1,2,'TileSpacing','compact','Padding','compact');
+for g=1:2
+    ax=nexttile(tl); hold(ax,'on'); b=barh(ax,M(:,:,g),'stacked','BarWidth',.65);
+    for j=1:6, b(j).FaceColor=stageColors(j,:); b(j).EdgeColor='w'; end
+    for k=1:4
+        left=0;
+        for j=1:6
+            v=M(k,j,g);
+            if v>=8
+                tc=[.12 .12 .12]; if j==1 || j==6, tc=[1 1 1]; end
+                text(ax,left+v/2,k,sprintf('%.0f',v),'HorizontalAlignment','center','Color',tc,'FontSize',9);
+            end
+            left=left+v;
+        end
+        text(ax,left+2,k,sprintf('%.1f',left),'VerticalAlignment','middle');
+    end
+    set(ax,'YDir','reverse','YTick',1:4,'YTickLabel',labels); xlim(ax,[0 235]); xlabel(ax,'Mean time (s)'); title(ax,[groups{g} ' passengers (elevator users)']); grid(ax,'on');
+end
+lg=legend(b,stageNames,'NumColumns',3,'Orientation','horizontal'); lg.Layout.Tile='south';
+savefigs(out,'figure13_journey_stage_durations');
+% Export Figure 13 stage means and Table 6 (full precision).
+scenarioCol=strings(8,1); groupCol=strings(8,1); stageN=zeros(8,1); stageData=zeros(8,6); stageTotal=zeros(8,1); logged=zeros(8,1);
+for k=1:4
+    for g=1:2
+        r=2*(k-1)+g; scenarioCol(r)=string(labels{k}); groupCol(r)=string(groups{g});
+        stageN(r)=N(k,g); stageData(r,:)=M(k,:,g); stageTotal(r)=sum(M(k,:,g)); logged(r)=totals(k,g);
+    end
+end
+ST=[table(scenarioCol,groupCol,stageN,'VariableNames',{'Scenario','Group','ElevatorUsers'}),array2table(stageData,'VariableNames',stageVars),table(stageTotal,logged,'VariableNames',{'TotalFromEvents_s','LoggedJourney_s'})];
+writetable(ST,fullfile(out,'figure13_stage_means.csv'));
+metrics=[ew(:),mu(:),er(:),rm(:),trainWait]; metricNames={'Wheelchair elev. wait (s)','Wheelchair journey (s)','Regular elev. wait (s)','Regular journey (s)','Regular train wait (s)'};
+measure=strings(10,1); demandCol=strings(10,1); cv=zeros(10,1); sm=cv; pop=strings(10,1);
+for j=1:5
+    for k=1:2
+        r=2*(j-1)+k; measure(r)=string(metricNames{j}); demandCol(r)=string(demand{2*k-1});
+        cv(r)=metrics(2*k-1,j); sm(r)=metrics(2*k,j);
+        if j==1 || j==3, pop(r)="Elevator users only"; else, pop(r)="All passengers in group"; end
+    end
+end
+TT=table(measure,demandCol,cv,sm,sm-cv,100*(sm-cv)./cv,pop,'VariableNames',{'Measure','Demand','ConventionalMean_s','SmartMean_s','SmartMinusConventional_s','Change_pct','Population'});
+writetable(TT,fullfile(out,'table06_performance_comparison.csv'));
+% Final manuscript numbering (older names retained for compatibility).
+map={'wheelchair_wait','figure11_wheelchair_elevator_wait';'wheelchair_distribution','figure12_wheelchair_journey_distribution';'accumulation','figure14_passenger_accumulation';'equity_tradeoff','figure15_accessibility_efficiency_tradeoff'};
+for k=1:size(map,1)
+    for ext={'.png','.pdf'}, copyfile(fullfile(out,[map{k,1} ext{1}]),fullfile(out,[map{k,2} ext{1}]),'f'); end
+end
+fprintf('Figures and new result tables exported to %s\n',out);
 function savefigs(out,name)
  exportgraphics(gcf,fullfile(out,[name '.png']),'Resolution',600);
  exportgraphics(gcf,fullfile(out,[name '.pdf']),'ContentType','vector');
